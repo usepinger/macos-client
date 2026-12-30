@@ -8,10 +8,6 @@ let package = Package(
         .library(name: "PingerCore", targets: ["PingerCore"]),
         .executable(name: "PingerApp", targets: ["PingerApp"]),
     ],
-    dependencies: [
-        // Sparkle 2: self-updates for apps distributed outside the Mac App Store.
-        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.6.0"),
-    ],
     targets: [
         .target(
             name: "PingerCore",
@@ -19,10 +15,7 @@ let package = Package(
         ),
         .executableTarget(
             name: "PingerApp",
-            dependencies: [
-                "PingerCore",
-                .product(name: "Sparkle", package: "Sparkle"),
-            ],
+            dependencies: ["PingerCore"],
             path: "Sources/PingerApp"
         ),
         .testTarget(
