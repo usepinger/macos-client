@@ -74,9 +74,6 @@ struct MenuContentView: View {
             }
 
             HStack {
-                Button("Check for Updates…") { model.checkForUpdates() }
-                    .disabled(!model.updaterAvailable)
-                    .help(model.updaterAvailable ? "Check for a newer version of Pinger" : "Available when running the installed Pinger app")
                 Spacer()
                 Button("Quit Pinger") { model.quit() }
                     .keyboardShortcut("q")

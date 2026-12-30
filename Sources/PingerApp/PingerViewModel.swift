@@ -19,7 +19,6 @@ final class PingerViewModel {
     var launchAtLogin: Bool = LaunchAtLogin.isEnabled
     private(set) var launchAtLoginError: String?
 
-    let updaterAvailable = UpdaterController.isBundledWithFeed
     let launchAtLoginSupported = LaunchAtLogin.isSupported
 
     @ObservationIgnored private let scheduler: PingScheduler
@@ -141,10 +140,6 @@ final class PingerViewModel {
         testPingMessage = nil
         deviceIdInput = ""
         Task { await scheduler.unlinkDeviceId() }
-    }
-
-    func checkForUpdates() {
-        UpdaterController.shared.checkForUpdates()
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

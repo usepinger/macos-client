@@ -22,8 +22,6 @@ Requires macOS 14 or later.
   The paused state survives relaunching the app.
 - Network errors and other HTTP errors do not halt; the next scheduled ping retries.
 - Launch at login (SMAppService).
-- Self-updates with [Sparkle 2](https://sparkle-project.org) from
-  https://github.com/usepinger/macos/releases/latest/download/appcast.xml
 - The device's friendly name is set on the Pinger website only.
 
 ## Backend contract
@@ -54,16 +52,16 @@ and halt the client.
     Package.swift
     Sources/PingerCore/     Pure Swift logic (no AppKit/SwiftUI): PingClient, PingScheduler,
                             PingerStore, models, PingTransport protocol
-    Sources/PingerApp/      SwiftUI menu bar app, Sparkle wrapper, launch at login
+    Sources/PingerApp/      SwiftUI menu bar app, launch at login
     Tests/PingerCoreTests/  XCTest unit tests with a mock transport and manual timer
-    Resources/Info.plist    Bundle template (LSUIElement, com.usepinger.macos, SUFeedURL)
-    scripts/build-app.sh    Release build -> build-output/Pinger.app with Sparkle embedded
+    Resources/Info.plist    Bundle template (LSUIElement, com.usepinger.macos)
+    scripts/build-app.sh    Release build -> build-output/Pinger.app
 
 ## Develop
 
     swift build            # debug build
     swift test             # unit tests
-    swift run PingerApp    # run from the command line; Sparkle stays inactive outside a bundle
+    swift run PingerApp    # run from the command line
 
 ## Build the app bundle
 
@@ -73,15 +71,12 @@ and halt the client.
 By default the bundle is ad-hoc signed for local testing. Set
 SIGN_IDENTITY="Developer ID Application: ..." for a Developer ID signature with hardened runtime.
 
-## Release and Sparkle flow (not yet set up)
+## Release flow (not yet set up)
 
 Before the first public release:
 
-1. Generate a Sparkle EdDSA key pair with Sparkle's generate_keys tool and add the public key
-   as SUPublicEDKey in Resources/Info.plist. Keep the private key secret.
-2. Sign with a Developer ID Application certificate and notarize the app with Apple.
-3. Zip Pinger.app (e.g. ditto -c -k --keepParent Pinger.app Pinger-VERSION.zip).
-4. Sign the zip with Sparkle's sign_update and generate appcast.xml (generate_appcast).
-5. Publish a GitHub Release on usepinger/macos with the zip and appcast.xml attached.
-   Because the feed URL uses releases/latest/download/appcast.xml, installed apps find the
-   newest release automatically without changing the website.
+1. Sign with a Developer ID Application certificate and notarize the app with Apple.
+2. Zip Pinger.app (e.g. ditto -c -k --keepParent Pinger.app Pinger-VERSION.zip).
+3. Publish a GitHub Release on usepinger/macos with the zip attached.
+
+The app does not update itself; install new versions manually from the latest release.
